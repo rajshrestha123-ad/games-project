@@ -1,0 +1,1350 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 GameFlow - Project Management & Game Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark: #1f2937;
+      --light: #f8fafc;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--gray-100);
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .toggle-btn {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+    }
+
+    .toggle-btn.active {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+
+    .controls {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-group {
+      display: flex;
+      gap: 1rem;
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .controls input, .controls select {
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .controls input:focus, .controls select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: white;
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, var(--warning), #d97706);
+      color: white;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--danger), #dc2626);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--gray-100);
+      color: var(--gray-600);
+      border: 2px solid var(--gray-200);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gray-200);
+    }
+
+    /* Kanban Board Styles */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .kanban-column {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      min-height: 600px;
+    }
+
+    .column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--gray-200);
+    }
+
+    .column-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .column-count {
+      background: var(--gray-200);
+      color: var(--gray-600);
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status-todo .column-title { color: var(--warning); }
+    .status-doing .column-title { color: var(--primary); }
+    .status-done .column-title { color: var(--success); }
+
+    /* Game Card Styles */
+    .game-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 1px solid var(--gray-200);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+
+    .game-card.status-todo::before { background: var(--warning); }
+    .game-card.status-doing::before { background: var(--primary); }
+    .game-card.status-done::before { background: var(--success); }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .game-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .game-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-genre {
+      background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+      color: white;
+    }
+
+    .badge-platform {
+      background: linear-gradient(135deg, #4ecdc4, #44a08d);
+      color: white;
+    }
+
+    .badge-category {
+      background: linear-gradient(135deg, #a8e6cf, #52c234);
+      color: #2d5016;
+    }
+
+    .badge-multiplayer {
+      background: linear-gradient(135deg, #ffd93d, #ff8c42);
+      color: #8b4513;
+    }
+
+    .game-details {
+      margin-bottom: 1rem;
+    }
+
+    .game-detail {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    .game-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stars {
+      display: flex;
+      gap: 0.125rem;
+    }
+
+    .star {
+      color: var(--warning);
+      font-size: 0.9rem;
+    }
+
+    .rating-text {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .game-actions {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .game-actions .btn {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.75rem;
+      border-radius: 6px;
+    }
+
+    /* Grid View Styles */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid-view .game-card {
+      height: auto;
+    }
+
+    .grid-view .game-image {
+      height: 180px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+      margin: -1.25rem -1.25rem 1rem -1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grid-view .game-image::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .grid-view .game-image::after {
+      content: attr(data-emoji);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.3s ease;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 0.9rem;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .categories-input {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      min-height: 2.5rem;
+      padding: 0.5rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .category-tag {
+      background: var(--primary);
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .category-tag .remove-tag {
+      cursor: pointer;
+      opacity: 0.7;
+    }
+
+    .category-tag .remove-tag:hover {
+      opacity: 1;
+    }
+
+    .add-category {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .add-category input {
+      flex: 1;
+      padding: 0.5rem;
+      border: 1px solid var(--gray-300);
+      border-radius: 4px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* Status selector */
+    .status-selector {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .status-option {
+      flex: 1;
+      padding: 0.75rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .status-option:hover {
+      border-color: var(--primary);
+    }
+
+    .status-option.selected {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary);
+    }
+
+    .status-todo { border-color: var(--warning); }
+    .status-doing { border-color: var(--primary); }
+    .status-done { border-color: var(--success); }
+
+    /* Messages */
+    .message {
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+      font-weight: 500;
+      animation: slideDown 0.3s ease;
+    }
+
+    .message.success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+    }
+
+    .loading::after {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 1rem;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar-content, .container {
+        padding: 0 1rem;
+      }
+
+      .kanban-board, .games-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-group {
+        flex-direction: column;
+      }
+
+      .modal {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="logo">🎮 GameFlow</div>
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="setView('kanban')">
+          <i class="fas fa-columns"></i> Kanban
+        </button>
+        <button class="nav-btn" onclick="setView('grid')">
+          <i class="fas fa-th"></i> Grid
+        </button>
+        <a href="/docs" target="_blank" class="nav-btn">
+          <i class="fas fa-book"></i> API Docs
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="message" class="message"></div>
+
+    <div class="controls">
+      <div class="search-group">
+        <input type="text" id="search" placeholder="🔍 Search games..." />
+        <select id="genreFilter">
+          <option value="">🎯 All Genres</option>
+        </select>
+        <select id="statusFilter">
+          <option value="">📊 All Status</option>
+          <option value="To Do">⏳ To Do</option>
+          <option value="Doing">🚧 Doing</option>
+          <option value="Done">✅ Done</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="openModal()">
+        <i class="fas fa-plus"></i> Add Game
+      </button>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">Loading your game library...</div>
+    <div id="no-results" style="display: none;">No games found matching your criteria.</div>
+
+    <!-- Kanban Board View -->
+    <div id="kanbanView" class="kanban-board">
+      <div class="kanban-column status-todo">
+        <div class="column-header">
+          <h3 class="column-title">
+            <i class="fas fa-clock"></i> To Do
+          </h3>
+          <span class="column-count" id="todoCount">0</span>
+        </div>
+        <div id="todoColumn" class="column-content"></div>
+      </div>
+
+      <div class="kanban-column status-doing">
+        <div class="column-header">
+          <h3 class="column-title">
+            <i class="fas fa-play"></i> Doing
+          </h3>
+          <span class="column-count" id="doingCount">0</span>
+        </div>
+        <div id="doingColumn" class="column-content"></div>
+      </div>
+
+      <div class="kanban-column status-done">
+        <div class="column-header">
+          <h3 class="column-title">
+            <i class="fas fa-check-circle"></i> Done
+          </h3>
+          <span class="column-count" id="doneCount">0</span>
+        </div>
+        <div id="doneColumn" class="column-content"></div>
+      </div>
+    </div>
+
+    <!-- Grid View (hidden by default) -->
+    <div id="gridView" class="games-grid" style="display: none;"></div>
+  </div>
+
+  <!-- Game Form Modal -->
+  <div id="modal" class="modal-overlay">
+    <div class="modal">
+      <h2 id="modalTitle">🎮 Add New Game</h2>
+      <form id="gameForm">
+        <div class="status-selector">
+          <div class="status-option status-todo" data-status="To Do">
+            <i class="fas fa-clock"></i><br>To Do
+          </div>
+          <div class="status-option status-doing selected" data-status="Doing">
+            <i class="fas fa-play"></i><br>Doing
+          </div>
+          <div class="status-option status-done" data-status="Done">
+            <i class="fas fa-check-circle"></i><br>Done
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="title">Game Title</label>
+            <input type="text" id="title" required placeholder="Enter game title" />
+          </div>
+          <div class="form-group">
+            <label for="genre">Genre</label>
+            <select id="genre" required>
+              <option value="">Select Genre</option>
+              <option value="Action">🎯 Action</option>
+              <option value="Adventure">🗺️ Adventure</option>
+              <option value="RPG">⚔️ RPG</option>
+              <option value="Strategy">♟️ Strategy</option>
+              <option value="Simulation">🏗️ Simulation</option>
+              <option value="Sports">⚽ Sports</option>
+              <option value="Racing">🏎️ Racing</option>
+              <option value="Puzzle">🧩 Puzzle</option>
+              <option value="Indie">🎨 Indie</option>
+              <option value="Horror">👻 Horror</option>
+              <option value="Platformer">🎮 Platformer</option>
+              <option value="Shooter">🔫 Shooter</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="platform">Platform</label>
+            <input type="text" id="platform" required placeholder="PC, PS5, Xbox, etc." />
+          </div>
+          <div class="form-group">
+            <label for="releaseYear">Release Year</label>
+            <input type="number" id="releaseYear" min="1970" max="2030" required />
+          </div>
+          <div class="form-group">
+            <label for="publisher">Publisher</label>
+            <input type="text" id="publisher" required placeholder="Game publisher" />
+          </div>
+          <div class="form-group">
+            <label for="rating">Rating (1-5)</label>
+            <input type="number" id="rating" min="1" max="5" step="0.1" required />
+          </div>
+          <div class="form-group">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" min="0" step="0.01" required />
+          </div>
+          <div class="form-group full-width">
+            <label>Categories</label>
+            <div class="categories-input" id="categoriesContainer">
+              <!-- Categories will be added here -->
+            </div>
+            <div class="add-category">
+              <input type="text" id="newCategory" placeholder="Add category..." />
+              <button type="button" class="btn btn-secondary" onclick="addCategory()">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <div class="checkbox-group">
+              <input type="checkbox" id="multiplayer" />
+              <label for="multiplayer">🎮 Multiplayer Support</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> Save Game
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let games = [];
+    let currentGameId = null;
+    let currentView = 'kanban';
+
+    // Load games on page load
+    document.addEventListener('DOMContentLoaded', loadGames);
+
+    function setView(view) {
+      currentView = view;
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (view === 'kanban') {
+        document.getElementById('kanbanView').style.display = 'grid';
+        document.getElementById('gridView').style.display = 'none';
+      } else {
+        document.getElementById('kanbanView').style.display = 'none';
+        document.getElementById('gridView').style.display = 'grid';
+      }
+      renderGames();
+    }
+
+    async function loadGames() {
+      try {
+        showLoading();
+        const response = await fetch('/api/games');
+        const data = await response.json();
+        games = data.data || [];
+        renderGames();
+        populateGenreFilter();
+        hideLoading();
+      } catch (error) {
+        showMessage('Error loading games', 'error');
+        hideLoading();
+      }
+    }
+
+    function renderGames() {
+      if (currentView === 'kanban') {
+        renderKanban();
+      } else {
+        renderGrid();
+      }
+    }
+
+    function renderKanban() {
+      const columns = {
+        'To Do': document.getElementById('todoColumn'),
+        'Doing': document.getElementById('doingColumn'),
+        'Done': document.getElementById('doneColumn')
+      };
+
+      // Clear columns
+      Object.values(columns).forEach(col => col.innerHTML = '');
+
+      // Count games per status
+      const counts = { 'To Do': 0, 'Doing': 0, 'Done': 0 };
+
+      games.forEach(game => {
+        counts[game.status]++;
+        const card = createGameCard(game);
+        columns[game.status].appendChild(card);
+      });
+
+      // Update counts
+      document.getElementById('todoCount').textContent = counts['To Do'];
+      document.getElementById('doingCount').textContent = counts['Doing'];
+      document.getElementById('doneCount').textContent = counts['Done'];
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('gridView');
+      const filteredGames = getFilteredGames();
+
+      if (filteredGames.length === 0) {
+        grid.innerHTML = '';
+        document.getElementById('no-results').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('no-results').style.display = 'none';
+      grid.innerHTML = filteredGames.map(game => createGridCard(game)).join('');
+    }
+
+    function createGameCard(game) {
+      const card = document.createElement('div');
+      card.className = `game-card status-${game.status.toLowerCase().replace(' ', '')}`;
+
+      card.innerHTML = `
+        <div class="game-header">
+          <div class="game-title">${game.title}</div>
+          <div class="game-rating">
+            <div class="stars">${generateStars(game.rating)}</div>
+            <span class="rating-text">${game.rating}</span>
+          </div>
+        </div>
+        <div class="game-meta">
+          <span class="badge badge-genre">${game.genre}</span>
+          <span class="badge badge-platform">${game.platform}</span>
+          ${game.multiplayer ? '<span class="badge badge-multiplayer">Multiplayer</span>' : ''}
+        </div>
+        <div class="game-details">
+          <div class="game-detail">
+            <span>Year:</span>
+            <strong>${game.release_year}</strong>
+          </div>
+          <div class="game-detail">
+            <span>Publisher:</span>
+            <strong>${game.publisher}</strong>
+          </div>
+          <div class="game-detail">
+            <span>Price:</span>
+            <strong>$${game.price}</strong>
+          </div>
+        </div>
+        ${game.categories && game.categories.length > 0 ? `
+          <div class="game-meta">
+            ${game.categories.map(cat => `<span class="badge badge-category">${cat}</span>`).join('')}
+          </div>
+        ` : ''}
+        <div class="game-actions">
+          <button class="btn btn-warning" onclick="changeStatus(${game.id}, '${getNextStatus(game.status)}')">
+            <i class="fas fa-arrow-right"></i> ${getNextStatus(game.status)}
+          </button>
+          <button class="btn btn-success" onclick="editGame(${game.id})">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+          <button class="btn btn-danger" onclick="deleteGame(${game.id})">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function createGridCard(game) {
+      return `
+        <div class="game-card grid-view">
+          <div class="game-image" data-emoji="${getGameEmoji(game.genre)}"></div>
+          <div class="game-content">
+            <div class="game-title">${game.title}</div>
+            <div class="game-meta">
+              <span class="badge badge-genre">${game.genre}</span>
+              <span class="badge badge-platform">${game.platform}</span>
+              ${game.multiplayer ? '<span class="badge badge-multiplayer">Multiplayer</span>' : ''}
+            </div>
+            <div class="game-rating">
+              <div class="stars">${generateStars(game.rating)}</div>
+              <span class="rating-text">${game.rating}/5</span>
+            </div>
+            <div class="game-details">
+              <div class="game-detail">
+                <span>Status:</span>
+                <strong>${game.status}</strong>
+              </div>
+              <div class="game-detail">
+                <span>Price:</span>
+                <strong>$${game.price}</strong>
+              </div>
+            </div>
+            ${game.categories && game.categories.length > 0 ? `
+              <div class="game-meta">
+                ${game.categories.map(cat => `<span class="badge badge-category">${cat}</span>`).join('')}
+              </div>
+            ` : ''}
+            <div class="game-actions">
+              <button class="btn btn-success" onclick="editGame(${game.id})">
+                <i class="fas fa-edit"></i> Edit
+              </button>
+              <button class="btn btn-danger" onclick="deleteGame(${game.id})">
+                <i class="fas fa-trash"></i> Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getNextStatus(currentStatus) {
+      const statuses = ['To Do', 'Doing', 'Done'];
+      const currentIndex = statuses.indexOf(currentStatus);
+      return statuses[(currentIndex + 1) % statuses.length];
+    }
+
+    function generateStars(rating) {
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 >= 0.5;
+      let stars = '';
+
+      for (let i = 0; i < fullStars; i++) {
+        stars += '<i class="fas fa-star star"></i>';
+      }
+      if (hasHalfStar) {
+        stars += '<i class="fas fa-star-half-alt star"></i>';
+      }
+      const emptyStars = 5 - Math.ceil(rating);
+      for (let i = 0; i < emptyStars; i++) {
+        stars += '<i class="far fa-star star"></i>';
+      }
+
+      return stars;
+    }
+
+    function getGameEmoji(genre) {
+      const emojis = {
+        'Action': '⚡',
+        'Adventure': '🗺️',
+        'RPG': '⚔️',
+        'Strategy': '♟️',
+        'Simulation': '🏗️',
+        'Sports': '⚽',
+        'Racing': '🏎️',
+        'Puzzle': '🧩',
+        'Indie': '🎨',
+        'Horror': '👻',
+        'Platformer': '🎮',
+        'Shooter': '🔫'
+      };
+      return emojis[genre] || '🎮';
+    }
+
+    function populateGenreFilter() {
+      const genreFilter = document.getElementById('genreFilter');
+      const genres = [...new Set(games.map(game => game.genre))].sort();
+      genreFilter.innerHTML = '<option value="">🎯 All Genres</option>' +
+        genres.map(genre => `<option value="${genre}">${getGameEmoji(genre)} ${genre}</option>`).join('');
+    }
+
+    function getFilteredGames() {
+      const searchTerm = document.getElementById('search').value.toLowerCase();
+      const selectedGenre = document.getElementById('genreFilter').value;
+      const selectedStatus = document.getElementById('statusFilter').value;
+
+      return games.filter(game => {
+        const matchesSearch = game.title.toLowerCase().includes(searchTerm) ||
+                             game.platform.toLowerCase().includes(searchTerm) ||
+                             game.publisher.toLowerCase().includes(searchTerm) ||
+                             (game.categories && game.categories.some(cat => cat.toLowerCase().includes(searchTerm)));
+        const matchesGenre = !selectedGenre || game.genre === selectedGenre;
+        const matchesStatus = !selectedStatus || game.status === selectedStatus;
+        return matchesSearch && matchesGenre && matchesStatus;
+      });
+    }
+
+    // Event listeners for filtering
+    document.getElementById('search').addEventListener('input', () => {
+      if (currentView === 'grid') renderGrid();
+    });
+    document.getElementById('genreFilter').addEventListener('change', () => {
+      if (currentView === 'grid') renderGrid();
+    });
+    document.getElementById('statusFilter').addEventListener('change', () => {
+      if (currentView === 'grid') renderGrid();
+    });
+
+    async function changeStatus(id, newStatus) {
+      try {
+        const response = await fetch(`/api/games/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+
+        if (response.ok) {
+          showMessage(`Game moved to ${newStatus}!`, 'success');
+          loadGames();
+        } else {
+          showMessage('Error updating game status', 'error');
+        }
+      } catch (error) {
+        showMessage('Network error occurred', 'error');
+      }
+    }
+
+    function openModal(game = null) {
+      const modal = document.getElementById('modal');
+      const form = document.getElementById('gameForm');
+      const title = document.getElementById('modalTitle');
+
+      if (game) {
+        title.textContent = '🎮 Edit Game';
+        populateForm(game);
+        currentGameId = game.id;
+      } else {
+        title.textContent = '🎮 Add New Game';
+        form.reset();
+        resetStatusSelector();
+        document.getElementById('categoriesContainer').innerHTML = '';
+        currentGameId = null;
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+      document.getElementById('gameForm').reset();
+      currentGameId = null;
+    }
+
+    function resetStatusSelector() {
+      document.querySelectorAll('.status-option').forEach(option => {
+        option.classList.remove('selected');
+      });
+      document.querySelector('.status-doing').classList.add('selected');
+    }
+
+    function populateForm(game) {
+      // Set status
+      document.querySelectorAll('.status-option').forEach(option => {
+        option.classList.remove('selected');
+      });
+      document.querySelector(`[data-status="${game.status}"]`).classList.add('selected');
+
+      // Set form fields
+      document.getElementById('title').value = game.title;
+      document.getElementById('genre').value = game.genre;
+      document.getElementById('platform').value = game.platform;
+      document.getElementById('releaseYear').value = game.release_year;
+      document.getElementById('publisher').value = game.publisher;
+      document.getElementById('rating').value = game.rating;
+      document.getElementById('price').value = game.price;
+      document.getElementById('multiplayer').checked = game.multiplayer;
+
+      // Set categories
+      const categoriesContainer = document.getElementById('categoriesContainer');
+      categoriesContainer.innerHTML = (game.categories || []).map(cat => `
+        <span class="category-tag">
+          ${cat}
+          <span class="remove-tag" onclick="removeCategory('${cat}')">×</span>
+        </span>
+      `).join('');
+    }
+
+    function addCategory() {
+      const input = document.getElementById('newCategory');
+      const category = input.value.trim();
+      if (category && !getCurrentCategories().includes(category)) {
+        const categoriesContainer = document.getElementById('categoriesContainer');
+        categoriesContainer.innerHTML += `
+          <span class="category-tag">
+            ${category}
+            <span class="remove-tag" onclick="removeCategory('${category}')">×</span>
+          </span>
+        `;
+        input.value = '';
+      }
+    }
+
+    function removeCategory(category) {
+      const tags = document.querySelectorAll('.category-tag');
+      tags.forEach(tag => {
+        if (tag.textContent.includes(category)) {
+          tag.remove();
+        }
+      });
+    }
+
+    function getCurrentCategories() {
+      const tags = document.querySelectorAll('.category-tag');
+      return Array.from(tags).map(tag => tag.textContent.replace('×', '').trim());
+    }
+
+    // Status selector
+    document.querySelectorAll('.status-option').forEach(option => {
+      option.addEventListener('click', () => {
+        document.querySelectorAll('.status-option').forEach(opt => opt.classList.remove('selected'));
+        option.classList.add('selected');
+      });
+    });
+
+    document.getElementById('gameForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const selectedStatus = document.querySelector('.status-option.selected').dataset.status;
+      const gameData = {
+        title: document.getElementById('title').value,
+        genre: document.getElementById('genre').value,
+        platform: document.getElementById('platform').value,
+        release_year: parseInt(document.getElementById('releaseYear').value),
+        publisher: document.getElementById('publisher').value,
+        rating: parseFloat(document.getElementById('rating').value),
+        price: parseFloat(document.getElementById('price').value),
+        status: selectedStatus,
+        categories: getCurrentCategories(),
+        multiplayer: document.getElementById('multiplayer').checked
+      };
+
+      try {
+        let response;
+        if (currentGameId) {
+          response = await fetch(`/api/games/${currentGameId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(gameData)
+          });
+        } else {
+          response = await fetch('/api/games', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(gameData)
+          });
+        }
+
+        if (response.ok) {
+          showMessage(`Game ${currentGameId ? 'updated' : 'added'} successfully!`, 'success');
+          closeModal();
+          loadGames();
+        } else {
+          const error = await response.json();
+          showMessage(error.message || 'Error saving game', 'error');
+        }
+      } catch (error) {
+        showMessage('Network error occurred', 'error');
+      }
+    });
+
+    async function editGame(id) {
+      const game = games.find(g => g.id === id);
+      if (game) {
+        openModal(game);
+      }
+    }
+
+    async function deleteGame(id) {
+      if (confirm('Are you sure you want to delete this game? This action cannot be undone.')) {
+        try {
+          const response = await fetch(`/api/games/${id}`, { method: 'DELETE' });
+          if (response.ok) {
+            showMessage('Game deleted successfully!', 'success');
+            loadGames();
+          } else {
+            showMessage('Error deleting game', 'error');
+          }
+        } catch (error) {
+          showMessage('Network error occurred', 'error');
+        }
+      }
+    }
+
+    function showMessage(text, type) {
+      const message = document.getElementById('message');
+      message.textContent = text;
+      message.className = `message ${type}`;
+      message.style.display = 'block';
+      setTimeout(() => message.style.display = 'none', 5000);
+    }
+
+    function showLoading() {
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('kanbanView').style.display = 'none';
+      document.getElementById('gridView').style.display = 'none';
+    }
+
+    function hideLoading() {
+      document.getElementById('loading').style.display = 'none';
+      if (currentView === 'kanban') {
+        document.getElementById('kanbanView').style.display = 'grid';
+      } else {
+        document.getElementById('gridView').style.display = 'grid';
+      }
+    }
+  </script>
+</body>
+</html>
