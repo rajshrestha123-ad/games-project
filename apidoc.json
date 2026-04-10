@@ -1,0 +1,15 @@
+{
+  "name": "Game API",
+  "version": "1.0.0",
+  "description": "RESTful API for managing a game catalogue",
+  "title": "Game API Documentation",
+  "url": "http://localhost:3000",
+  "order": [
+    "GetAllGames",
+    "GetGameById",
+    "CreateGame",
+    "ReplaceGame",
+    "UpdateGame",
+    "DeleteGame"
+  ]
+}

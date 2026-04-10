@@ -1,5 +1,5 @@
 TN:
-SF:game api\server.js
+SF:game api/server.js
 FN:22,(anonymous_0)
 FN:27,(anonymous_1)
 FN:32,(anonymous_2)
@@ -45,7 +45,7 @@ BRF:6
 BRH:3
 end_of_record
 TN:
-SF:game api\controllers\gamesController.js
+SF:game api/controllers/gamesController.js
 FN:10,(anonymous_0)
 FN:27,(anonymous_1)
 FN:39,(anonymous_2)
@@ -130,7 +130,7 @@ BRF:15
 BRH:13
 end_of_record
 TN:
-SF:game api\data\games.js
+SF:game api/data/games.js
 FN:8,(anonymous_0)
 FN:25,(anonymous_1)
 FN:32,(anonymous_2)
@@ -314,7 +314,7 @@ BRF:50
 BRH:31
 end_of_record
 TN:
-SF:game api\middleware\validate.js
+SF:game api/middleware/validate.js
 FN:4,(anonymous_0)
 FN:50,(anonymous_1)
 FN:63,(anonymous_2)
@@ -431,7 +431,7 @@ BRF:63
 BRH:59
 end_of_record
 TN:
-SF:game api\routes\games.js
+SF:game api/routes/games.js
 FNF:0
 FNH:0
 DA:1,1
